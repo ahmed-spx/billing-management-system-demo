@@ -8,31 +8,19 @@ import {
 } from './usePermissions'
 import { readDevRoles, writeDevRoles } from './devRoles'
 
-function filterRoles(raw: readonly string[]): Role[] {
-  return raw.filter((r): r is Role =>
-    (ALL_ROLES as readonly string[]).includes(r),
-  )
-}
-
 /**
- * Resolves the active permissions for the demo.
- *
- * There is no sign-in: the "View as" switcher (RoleBand) picks which roles are
- * active so every screen is reachable. The selection is remembered in
- * localStorage; with nothing saved it defaults to every role.
+ * Works out which roles are active. The demo has no sign-in, so the "View as" switcher
+ * in the role band picks them (every role is on until you change it). The choice is
+ * saved to localStorage so the demo's fake server checks the same roles the screens use.
  */
 export function PermissionsProvider({ children }: { children: ReactNode }) {
-  const [roles, setRolesState] = useState<Role[]>(() => {
-    const saved = readDevRoles()
-    const filtered = saved ? filterRoles(saved) : null
-    return filtered && filtered.length ? filtered : [...ALL_ROLES]
-  })
+  const [roles, setRoles] = useState<Role[] | null>(() => readDevRoles() as Role[] | null)
 
   const value = useMemo<PermissionsContextValue>(
     () => ({
-      permissions: toPermissions(roles),
+      permissions: toPermissions(roles ?? [...ALL_ROLES]),
       setRoles: (next: Role[]) => {
-        setRolesState(next)
+        setRoles(next)
         writeDevRoles(next)
       },
       source: 'dev',
@@ -40,9 +28,5 @@ export function PermissionsProvider({ children }: { children: ReactNode }) {
     [roles],
   )
 
-  return (
-    <PermissionsContext.Provider value={value}>
-      {children}
-    </PermissionsContext.Provider>
-  )
+  return <PermissionsContext.Provider value={value}>{children}</PermissionsContext.Provider>
 }

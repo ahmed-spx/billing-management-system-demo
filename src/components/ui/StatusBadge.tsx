@@ -1,7 +1,7 @@
 import { cn } from './cn'
 import type { WorkflowStatus } from '../../api/types'
 
-/** Workflow status → label + badge tone. */
+/** Workflow status → label + badge tone (spec §9). */
 const STATUS: Record<WorkflowStatus, { label: string; className: string }> = {
   draft: { label: 'Draft', className: 'bg-surface-2 text-muted' },
   ready_for_review: {
@@ -9,7 +9,6 @@ const STATUS: Record<WorkflowStatus, { label: string; className: string }> = {
     className: 'bg-primary-soft text-primary',
   },
   approved: { label: 'Approved', className: 'bg-accent-soft text-accent' },
-  exported: { label: 'Exported · LOCKED', className: 'bg-locked-soft text-locked' },
 }
 
 export function StatusBadge({ status }: { status: WorkflowStatus }) {

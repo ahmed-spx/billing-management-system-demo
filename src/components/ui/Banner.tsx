@@ -18,7 +18,7 @@ interface BannerProps {
   className?: string
 }
 
-/** Full-width status notice. */
+/** Full-width status notice (spec §6). */
 export function Banner({ tone, children, trailing, className }: BannerProps) {
   return (
     <div

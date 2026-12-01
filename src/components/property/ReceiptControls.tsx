@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react'
 import { Button, TextField, cn } from '../ui'
+import { checkReceiptFile } from '../../lib/receiptFile'
 
 /**
  * Small property-side controls extracted from the Property · Receipts page:
  * a name-only create form (client/property folders) and a drag/drop PDF picker.
  */
 
-/** Name-only create form for the property side. */
+/** Name-only create form for the property side (SPEC §3 — receipt folders). */
 export function NameOnlyCreate({
   label,
   placeholder,
@@ -63,13 +64,19 @@ export function NameOnlyCreate({
   )
 }
 
-/** Compact drag/drop + file-picker that captures the chosen PDF (File). */
-export function UploadZone({ onFile }: { onFile: (file: File) => void }) {
+/** Compact drag/drop + file-picker that captures the chosen PDF (File), rejecting bad files up front. */
+export function UploadZone({ onFile }: { onFile: (file: File | null) => void }) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   function handle(files: FileList | null) {
-    if (files && files[0]) onFile(files[0])
+    const file = files?.[0]
+    if (!file) return
+    const problem = checkReceiptFile(file)
+    setError(problem)
+    onFile(problem ? null : file)
+    if (inputRef.current) inputRef.current.value = ''
   }
 
   return (
@@ -101,6 +108,8 @@ export function UploadZone({ onFile }: { onFile: (file: File) => void }) {
         className="hidden"
         onChange={(e) => handle(e.target.files)}
       />
+      {error ? <p className="mt-2 text-xs font-medium text-danger">{error}</p> : null}
+      <p className="mt-1 text-[0.7rem] text-muted">PDF only · up to 2 MB in the demo</p>
     </div>
   )
 }

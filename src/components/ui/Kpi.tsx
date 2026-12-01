@@ -8,7 +8,7 @@ interface KpiProps {
   className?: string
 }
 
-/** Metric box for the PageHeader: big mono number + uppercase label. */
+/** Metric box for the PageHeader: big mono number + uppercase label (spec §6). */
 export function Kpi({ label, value, tone = 'default', className }: KpiProps) {
   return (
     <div

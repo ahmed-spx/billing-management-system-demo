@@ -3,7 +3,7 @@ import { Button } from '../ui'
 
 /**
  * Sticky top bar: brand mark (navy rounded square with a Fraunces initial),
- * product name, and the theme toggle. The prototype's "PROTOTYPE"
+ * product name, and the theme toggle (spec §5). The prototype's "PROTOTYPE"
  * flag is dropped in production.
  */
 export function AppBar() {

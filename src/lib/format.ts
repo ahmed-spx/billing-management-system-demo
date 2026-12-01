@@ -1,6 +1,6 @@
 /**
- * Display formatting for precomputed numbers. Presentation only — the frontend
- * never performs billing math.
+ * Display formatting for numbers the API already computed. This is presentation
+ * only — the frontend never performs billing math (spec §11).
  */
 
 const usd = new Intl.NumberFormat('en-US', {
@@ -30,4 +30,15 @@ export function shortDate(iso: string): string {
 /** Today's date as an ISO yyyy-mm-dd string (for prefilled entry dates). */
 export function todayIso(): string {
   return new Date().toISOString().slice(0, 10)
+}
+
+/** Add days to an ISO yyyy-MM-dd date (timezone-safe). */
+export function addDaysIso(iso: string, days: number): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10)
+}
+
+/** Whole days from ISO date `a` to ISO date `b` (b − a). */
+export function daysBetweenIso(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000)
 }

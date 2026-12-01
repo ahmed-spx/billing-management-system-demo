@@ -1,7 +1,8 @@
 import { createContext, useContext } from 'react'
 
 /**
- * Permission roles used to tailor which screens and actions are shown.
+ * Permission roles carried in the token's `roles` claim.
+ * These are UX hints only — the API re-checks every request (spec §8, §11).
  */
 export const ALL_ROLES = [
   'cons_entry',
@@ -16,14 +17,14 @@ export type Role = (typeof ALL_ROLES)[number]
 export type Area = 'consulting' | 'property'
 
 export interface Permissions {
-  /** Active roles (from the "View as" selection). */
+  /** Raw roles resolved from the token (or the dev "View as" override). */
   roles: Role[]
   canConsEntry: boolean
   canConsReview: boolean
   canPropEntry: boolean
   canPropReview: boolean
   isAdmin: boolean
-  /** Business areas the active roles can see. */
+  /** Business areas the user may see — the API scopes the data further. */
   areas: Area[]
   /** True if the user holds ANY of the given roles (admin satisfies all). */
   has: (...required: Role[]) => boolean
@@ -37,7 +38,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   admin: 'Administrator',
 }
 
-/** Map a list of roles into the UI permission booleans. */
+/** Map a raw `roles` claim into the UX permission booleans. */
 export function toPermissions(rawRoles: readonly string[]): Permissions {
   const roles = rawRoles.filter((r): r is Role =>
     (ALL_ROLES as readonly string[]).includes(r),
@@ -66,13 +67,14 @@ export function toPermissions(rawRoles: readonly string[]): Permissions {
 }
 
 /**
- * The resolved permissions plus a setter for the "View as" switcher.
+ * The resolved permissions plus, in development, a setter for the "View as"
+ * switcher. `setRoles` is `null` in production builds (spec §8).
  */
 export interface PermissionsContextValue {
   permissions: Permissions
-  /** Change the active roles to preview the UI from another role. */
+  /** Dev-only: override the active roles to preview the UI. */
   setRoles: ((roles: Role[]) => void) | null
-  /** Where the active roles came from. */
+  /** Where the roles came from — the real token or a dev override. */
   source: 'token' | 'dev'
 }
 

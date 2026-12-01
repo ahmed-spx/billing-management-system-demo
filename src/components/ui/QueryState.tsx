@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from './cn'
 
-/** Simple spinner used while a query loads. */
+/** Simple spinner used while a query loads (spec §10). */
 export function Spinner({ className }: { className?: string }) {
   return (
     <span
@@ -36,7 +36,7 @@ export function Skeleton({
   )
 }
 
-/** A readable error — never a raw stack. */
+/** A readable error — never a raw stack (spec §10). */
 export function ErrorNote({
   message,
   onRetry,
@@ -75,7 +75,7 @@ interface QueryStateProps {
 
 /**
  * Renders a skeleton while loading, a readable error on failure, otherwise the
- * children. Keeps every page's loading/error handling consistent.
+ * children. Keeps every page's loading/error handling consistent (spec §10).
  */
 export function QueryState({
   isLoading,

@@ -1,7 +1,11 @@
 /**
- * localStorage persistence for the "View as" role switcher, so the selected
- * roles survive a page reload. `PermissionsProvider` reads it on load and writes
- * it when the selection changes.
+ * Dev-only bridge for the "View as" role switcher.
+ *
+ * The RoleBand's override lives in React state, but `apiFetch` (a plain function,
+ * not a hook) needs the active roles to send as the `X-Dev-Roles` header so the
+ * backend's dev auth matches what the UI is previewing. We mirror the override to
+ * localStorage; `PermissionsProvider` writes it, `apiFetch` reads it. No effect in
+ * production — real builds use the Entra bearer token instead.
  */
 const KEY = 'nhc.devRoles'
 

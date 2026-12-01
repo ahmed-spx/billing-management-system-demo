@@ -7,12 +7,16 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 30_000,
-      retry: 1,
+      retry: false, // the demo "server" is local, so retrying a failed call never helps
       refetchOnWindowFocus: false,
     },
   },
 })
 
+/**
+ * The demo has no sign-in: the "View as" switcher in the role band picks which roles
+ * you're using. The router base is the GitHub Pages sub-path in production builds.
+ */
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>

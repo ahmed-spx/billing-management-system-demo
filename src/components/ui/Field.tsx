@@ -13,13 +13,13 @@ const controlBase =
 
 interface LabelWrapProps {
   label: string
-  /** Mono for numeric fields so columns align. */
+  /** Mono for numeric fields so columns align (spec §4). */
   mono?: boolean
   children: ReactNode
   className?: string
 }
 
-/** Uppercase micro-label above a control. */
+/** Uppercase micro-label above a control (spec §6). */
 export function Field({ label, children, className }: LabelWrapProps) {
   return (
     <label className={cn('block', className)}>

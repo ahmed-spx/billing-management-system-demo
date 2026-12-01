@@ -6,7 +6,7 @@ interface CardProps {
   className?: string
 }
 
-/** White surface, 12px radius, soft shadow. */
+/** White surface, 12px radius, soft shadow (spec §6). */
 export function Card({ children, className }: CardProps) {
   return (
     <div

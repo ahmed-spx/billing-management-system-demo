@@ -8,8 +8,8 @@ interface NavItem {
   to: string
   /** Visible if the user holds ANY of these (empty = everyone). */
   roles: Role[]
-  /** Which nav-count field, if any, drives the badge. */
-  badge?: 'consReview' | 'propReceipts' | 'propReview'
+  /** Which nav-count field, if any, drives the badge (lines waiting for review). */
+  badge?: 'consReview' | 'propReview'
 }
 
 interface NavGroup {
@@ -35,25 +35,22 @@ const GROUPS: NavGroup[] = [
   {
     label: 'Property',
     items: [
+      { label: 'Receipts & Merge', to: '/property/receipts', roles: ['prop_entry', 'prop_review'] },
       {
-        label: 'Receipts & Merge',
-        to: '/property/receipts',
-        roles: ['prop_entry', 'prop_review'],
-        badge: 'propReceipts',
+        label: 'Review',
+        to: '/property/review',
+        roles: ['prop_review'],
+        badge: 'propReview',
       },
       { label: 'Clients', to: '/property/clients', roles: ['prop_entry', 'prop_review'] },
       { label: 'Reference', to: '/property/reference', roles: ['prop_entry', 'prop_review'] },
     ],
   },
-  {
-    label: 'System',
-    items: [{ label: 'Admin', to: '/admin', roles: ['admin'] }],
-  },
 ]
 
 /**
- * Grouped nav. Only the groups/items the active role allows are shown. Badges
- * carry counts (e.g. unfiled receipts).
+ * Grouped nav. Only the groups/items the user's permissions allow are shown
+ * (spec §5, §8). The Review badges carry the API's count of lines waiting for review.
  */
 export function Sidebar() {
   const perms = usePermissions()
@@ -80,7 +77,7 @@ export function Sidebar() {
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
-                    end={item.to === '/consulting'}
+                    end={item.to === '/consulting' || item.to === '/property'}
                     className={({ isActive }) =>
                       cn(
                         'flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm transition',

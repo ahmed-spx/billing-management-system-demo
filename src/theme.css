@@ -6,13 +6,14 @@
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Light palette */
-  --color-bg: #F4F6F8;
+  /* Light palette — cooler page behind pure-white cards, with stronger borders and
+     a slightly firmer shadow so cards, rows, and headers read as a clear hierarchy. */
+  --color-bg: #E7ECF3;
   --color-surface: #FFFFFF;
-  --color-surface-2: #EDF0F4;
-  --color-border: #D7DDE6;
-  --color-text: #1B2532;
-  --color-muted: #5C6675;
+  --color-surface-2: #EBEFF5;
+  --color-border: #C3CCDA;
+  --color-text: #141D2B;
+  --color-muted: #525E70;
   --color-primary: #2A4C7D;        /* navy — brand, consulting, main actions */
   --color-primary-soft: #E6EDF6;
   --color-accent: #2E7D5B;         /* green — open/positive/go */
@@ -35,11 +36,11 @@
   --color-cat-x-soft: #EDF0F4;
 
   --radius-card: 12px;
-  --shadow-card: 0 1px 2px rgba(20, 30, 45, .06), 0 6px 20px rgba(20, 30, 45, .06);
+  --shadow-card: 0 1px 2px rgba(20, 30, 45, .09), 0 8px 24px rgba(20, 30, 45, .08);
 }
 
 /*
- * Dark mode. The same --color-* tokens are redefined so every
+ * Dark mode (spec §4). The same --color-* tokens are redefined so every
  * `bg-surface` / `text-primary` / `border-border` utility cascades.
  * Default follows the OS; the AppBar toggle sets data-theme="dark"|"light"
  * on <html> to force a mode, so the OS block is guarded against an explicit

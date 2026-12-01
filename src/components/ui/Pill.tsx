@@ -18,7 +18,7 @@ interface PillProps {
   className?: string
 }
 
-/** Small colored label — property tag, Stripe tag, etc.. */
+/** Small colored label — property tag, Stripe tag, etc. (spec §6). */
 export function Pill({ children, tone = 'primary', className }: PillProps) {
   return (
     <span

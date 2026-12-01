@@ -14,7 +14,7 @@ interface ModalProps {
   className?: string
 }
 
-/** Centered overlay with blur; header / body / footer. */
+/** Centered overlay with blur; header / body / footer (spec §6). */
 export function Modal({
   open,
   onClose,

@@ -4,13 +4,13 @@ interface PageHeaderProps {
   title: string
   /** Optional lead text under the H1. */
   subtitle?: ReactNode
-  /** KPI boxes shown on the right. */
+  /** KPI boxes shown on the right (spec §5, §6). */
   kpis?: ReactNode
   /** Right-aligned actions. */
   actions?: ReactNode
 }
 
-/** Fraunces H1 + optional KPI boxes. */
+/** Fraunces H1 + optional KPI boxes (spec §5). */
 export function PageHeader({ title, subtitle, kpis, actions }: PageHeaderProps) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">

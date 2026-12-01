@@ -6,15 +6,17 @@ import { Home } from './pages/Home'
 import { ConsultingEntry } from './pages/ConsultingEntry'
 import { ConsultingReview } from './pages/ConsultingReview'
 import { PropertyReceipts } from './pages/PropertyReceipts'
+import { PropertyReview } from './pages/PropertyReview'
 import { ManageClients } from './pages/ManageClients'
 import { PropertyClients } from './pages/PropertyClients'
-import { Admin } from './pages/Admin'
+import { NoAccess } from './pages/NoAccess'
 import { IndexReference } from './pages/IndexReference'
 import { PropertyReference } from './pages/PropertyReference'
 
 /**
- * Route guard: redirect away from a screen the active role may not use. This
- * tailors what each role sees in the demo.
+ * Route guard: redirect away from a screen the user may not use (spec §8).
+ * This is UX only — the API re-checks permission on every request, so a user
+ * who reaches a route another way still can't act.
  */
 function Guard({ roles, children }: { roles: Role[]; children: ReactNode }) {
   const perms = usePermissions()
@@ -45,6 +47,17 @@ export function AppRoutes() {
             </Guard>
           }
         />
+        {/* The standalone Property Data Entry page is retired — Receipts & Merge is
+            the single property entry surface. Keep /property working as a redirect. */}
+        <Route path="property" element={<Navigate to="/property/receipts" replace />} />
+        <Route
+          path="property/review"
+          element={
+            <Guard roles={['prop_review']}>
+              <PropertyReview />
+            </Guard>
+          }
+        />
         <Route
           path="property/receipts"
           element={
@@ -69,14 +82,7 @@ export function AppRoutes() {
             </Guard>
           }
         />
-        <Route
-          path="admin"
-          element={
-            <Guard roles={['admin']}>
-              <Admin />
-            </Guard>
-          }
-        />
+        <Route path="no-access" element={<NoAccess />} />
         <Route
           path="reference"
           element={

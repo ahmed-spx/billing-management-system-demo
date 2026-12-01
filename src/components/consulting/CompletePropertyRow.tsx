@@ -5,7 +5,7 @@ import type { Property } from '../../api/types'
 
 /**
  * One editable row for the Reviewer to set a property's missing accounting IDs
- *. Extracted from the Consulting Review page.
+ * (work order v2 Part 3C). Extracted from the Consulting Review page.
  */
 export function CompletePropertyRow({ property }: { property: Property }) {
   const patch = usePatchPropertyBilling()

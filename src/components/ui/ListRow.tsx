@@ -11,7 +11,7 @@ interface ListRowProps {
   className?: string
 }
 
-/** Clickable roster row; hover tints to primary-soft. */
+/** Clickable roster row; hover tints to primary-soft (spec §6). */
 export function ListRow({ name, sub, value, onClick, className }: ListRowProps) {
   return (
     <button

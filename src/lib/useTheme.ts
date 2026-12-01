@@ -21,7 +21,7 @@ function systemMode(): Mode {
 
 /**
  * Theme toggle for the AppBar. Writes `data-theme` on <html> so the CSS tokens
- * in theme.css switch palettes. Falls back to the OS preference when
+ * in theme.css switch palettes (spec §4). Falls back to the OS preference when
  * the viewer has never chosen.
  */
 export function useTheme() {

@@ -1,46 +1,26 @@
 import { PageHeader } from '../components/layout/PageHeader'
-import { Card, CardBody, CardHead, QueryState } from '../components/ui'
-import { ConfigEditor } from '../components/billing'
-import { useConfig } from '../api/queries'
+import { ConfigEditor, GlossaryEditor } from '../components/billing'
 import { usePermissions } from '../auth/usePermissions'
 
 /**
- * Consulting · Reference. The editable account codes + tax type (via
- * ConfigEditor — entry/review roles may edit) plus a read-only glossary.
+ * Consulting · Reference (SPEC §6). The editable account codes + tax type and the GL
+ * account table (via ConfigEditor), plus an editable glossary. Entry/review roles may
+ * edit; the API re-checks the role on every save.
  */
 export function IndexReference() {
   const perms = usePermissions()
-  const config = useConfig()
   const canEdit = perms.canConsEntry || perms.canConsReview
 
   return (
     <>
       <PageHeader
         title="Consulting · Reference"
-        subtitle="Account codes and tax type used in consulting billing, plus a glossary."
+        subtitle="Account codes and tax type used in consulting billing, plus an editable glossary."
       />
 
       <div className="space-y-5">
-        <ConfigEditor canEdit={canEdit} />
-
-        <Card>
-          <CardHead title="Glossary" />
-          <QueryState
-            isLoading={config.isLoading}
-            isError={config.isError}
-            error={config.error}
-            onRetry={() => config.refetch()}
-          >
-            <CardBody className="space-y-3">
-              {config.data?.glossary.map((g) => (
-                <div key={g.term}>
-                  <dt className="font-medium text-text">{g.term}</dt>
-                  <dd className="text-sm text-muted">{g.definition}</dd>
-                </div>
-              ))}
-            </CardBody>
-          </QueryState>
-        </Card>
+        <ConfigEditor service="consulting" canEdit={canEdit} />
+        <GlossaryEditor service="consulting" canEdit={canEdit} />
       </div>
     </>
   )

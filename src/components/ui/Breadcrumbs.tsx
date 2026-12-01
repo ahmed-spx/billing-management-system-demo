@@ -7,7 +7,7 @@ export interface Crumb {
   onClick?: () => void
 }
 
-/** Drill-down trail, e.g. Clients / Krusty Krab Holdings / 124 Conch Street. */
+/** Drill-down trail, e.g. Clients / Krusty Krab Holdings / 124 Conch Street (spec §6). */
 export function Breadcrumbs({
   items,
   className,

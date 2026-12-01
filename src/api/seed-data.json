@@ -1,0 +1,84 @@
+{
+  "version": 2,
+  "nextId": 1000,
+  "config": {
+    "consultingAr": "1105-000-10",
+    "propertyAr": "1105-000-40",
+    "consultingGl": "4060-140-10",
+    "taxType": "1"
+  },
+  "clients": [
+    { "id": "1", "name": "Krusty Krab Holdings", "service": "consulting", "hourlyRate": null, "colorCode": null, "active": true },
+    { "id": "2", "name": "Springfield Rentals", "service": "consulting", "hourlyRate": 325, "colorCode": null, "active": true },
+    { "id": "3", "name": "Acme Properties", "service": "consulting", "hourlyRate": null, "colorCode": "new", "active": true },
+    { "id": "4", "name": "Bedrock Apartments", "service": "property", "hourlyRate": null, "colorCode": null, "active": true },
+    { "id": "5", "name": "Jellystone Lodges", "service": "property", "hourlyRate": null, "colorCode": null, "active": true },
+    { "id": "6", "name": "Toon Town Housing", "service": "property", "hourlyRate": null, "colorCode": null, "active": true }
+  ],
+  "contacts": [
+    { "id": "1", "clientId": "1", "name": "Eugene Krabs", "email": "ap@krustykrab.example", "phone": "555-0101", "address": "124 Conch Street\nBikini Bottom, PA 00001", "isPrimary": true },
+    { "id": "2", "clientId": "2", "name": "Homer Simpson", "email": "billing@springfieldrentals.example", "phone": "555-0102", "address": "742 Evergreen Terrace\nSpringfield, OR 00002", "isPrimary": true },
+    { "id": "3", "clientId": "2", "name": "Marge Simpson", "email": "marge@springfieldrentals.example", "phone": "555-0112", "address": "742 Evergreen Terrace\nSpringfield, OR 00002", "isPrimary": false },
+    { "id": "4", "clientId": "3", "name": "Bugs Bunny", "email": "ap@acmeproperties.example", "phone": "555-0103", "address": "1 Warner Boulevard\nBurbank, CA 00003", "isPrimary": true },
+    { "id": "5", "clientId": "4", "name": "Fred Flintstone", "email": "billing@bedrock.example", "phone": "555-0104", "address": "301 Cobblestone Way\nBedrock, AZ 00004", "isPrimary": true },
+    { "id": "6", "clientId": "5", "name": "Ranger Smith", "email": "ranger@jellystone.example", "phone": "555-0105", "address": "1 Park Road\nJellystone Park, WY 00005", "isPrimary": true },
+    { "id": "7", "clientId": "6", "name": "Roger Rabbit", "email": "roger@toontown.example", "phone": "555-0106", "address": "10 Toon Avenue\nToon Town, CA 00006", "isPrimary": true }
+  ],
+  "properties": [
+    { "id": "1", "clientId": "1", "name": "124 Conch Street", "sageCustomerId": "KRAB0001", "exportToStripe": false, "stripeCustomerId": null, "rate": null },
+    { "id": "2", "clientId": "1", "name": "Goo Lagoon Shores", "sageCustomerId": "KRAB0001", "exportToStripe": false, "stripeCustomerId": null, "rate": null },
+    { "id": "3", "clientId": "2", "name": "742 Evergreen Terrace", "sageCustomerId": "SPRG0001", "exportToStripe": true, "stripeCustomerId": "cus_Evergreen742", "rate": null },
+    { "id": "4", "clientId": "3", "name": "Warner Lot 7", "sageCustomerId": null, "exportToStripe": false, "stripeCustomerId": null, "rate": null },
+    { "id": "5", "clientId": "4", "name": "Bedrock Apartments", "sageCustomerId": "BEDR0001", "exportToStripe": true, "stripeCustomerId": "cus_Bedrock0001", "rate": null },
+    { "id": "6", "clientId": "5", "name": "Ranger Station Cabins", "sageCustomerId": "JELL0001", "exportToStripe": false, "stripeCustomerId": null, "rate": null },
+    { "id": "7", "clientId": "6", "name": "Toon Town Row", "sageCustomerId": null, "exportToStripe": false, "stripeCustomerId": null, "rate": null }
+  ],
+  "periods": [
+    { "id": "1", "type": "consulting", "periodStart": "2026-10-01", "periodEnd": "2026-10-31", "invoiceDate": "2026-10-31", "dueDate": "2026-11-30", "status": "approved", "lockedAt": "2026-11-05T15:00:00Z", "lockedBy": "Demo Admin", "createdAt": "2026-10-01T09:00:00Z" },
+    { "id": "2", "type": "consulting", "periodStart": "2026-11-01", "periodEnd": "2026-11-30", "invoiceDate": "2026-11-30", "dueDate": "2026-12-30", "status": "draft", "lockedAt": null, "lockedBy": null, "createdAt": "2026-11-01T09:00:00Z" },
+    { "id": "3", "type": "property", "periodStart": "2026-11-03", "periodEnd": "2026-11-17", "invoiceDate": "2026-11-17", "dueDate": "2026-12-02", "status": "approved", "lockedAt": null, "lockedBy": null, "createdAt": "2026-11-03T09:00:00Z" },
+    { "id": "4", "type": "property", "periodStart": "2026-11-16", "periodEnd": "2026-11-30", "invoiceDate": "2026-11-30", "dueDate": "2026-12-15", "status": "draft", "lockedAt": null, "lockedBy": null, "createdAt": "2026-11-16T09:00:00Z" },
+    { "id": "5", "type": "property", "periodStart": "2026-10-19", "periodEnd": "2026-10-31", "invoiceDate": "2026-10-31", "dueDate": "2026-11-15", "status": "draft", "lockedAt": null, "lockedBy": null, "createdAt": "2026-10-19T09:00:00Z" }
+  ],
+  "consultingEntries": [
+    { "id": "1", "periodId": "1", "propertyId": "1", "date": "2026-10-02", "hours": 0.75, "description": "Reviewed the annual recertification packet and flagged missing pay stubs.", "rate": 300, "defaultRate": 300, "taxType": 1, "glTitle": "Income", "glCode": "4070-15-10", "status": "approved" },
+    { "id": "2", "periodId": "1", "propertyId": "3", "date": "2026-10-14", "hours": 2, "description": "Site visit for the utility allowance study.", "rate": 325, "defaultRate": 325, "taxType": 1, "glTitle": "Travel", "glCode": "6272-150-10", "status": "approved" },
+    { "id": "3", "periodId": "2", "propertyId": "1", "date": "2026-11-03", "hours": 0.25, "description": "Received fully executed docs from HUD and uploaded them to the shared drive.", "rate": 300, "defaultRate": 300, "taxType": 1, "glTitle": "Income", "glCode": "4070-15-10", "status": "approved" },
+    { "id": "4", "periodId": "2", "propertyId": "2", "date": "2026-11-05", "hours": 1.5, "description": "Finalized the utility allowance workbook and completed the first pass at the budget.", "rate": 300, "defaultRate": 300, "taxType": 1, "glTitle": "Income", "glCode": "4070-15-10", "status": "approved" },
+    { "id": "5", "periodId": "2", "propertyId": "3", "date": "2026-11-07", "hours": 0.5, "description": "Updated the budget with salary information, then sent it for review and approval.", "rate": 325, "defaultRate": 325, "taxType": 1, "glTitle": "Income", "glCode": "4070-15-10", "status": "approved" },
+    { "id": "6", "periodId": "2", "propertyId": "3", "date": "2026-11-17", "hours": 1.25, "description": "Prepared all of the budget documents and sent them out to be signed.", "rate": 350, "defaultRate": 325, "taxType": 1, "glTitle": "Training", "glCode": "4070-150-10", "status": "ready_for_review" },
+    { "id": "7", "periodId": "2", "propertyId": "4", "date": "2026-11-10", "hours": 1, "description": "Kickoff call and initial compliance review.", "rate": 300, "defaultRate": 300, "taxType": 1, "glTitle": "Income", "glCode": "4070-15-10", "status": "ready_for_review" },
+    { "id": "8", "periodId": "2", "propertyId": "1", "date": "2026-10-31", "hours": 0.5, "description": "Follow-up on the HUD inspection notes.", "rate": 300, "defaultRate": 300, "taxType": 1, "glTitle": "Income", "glCode": "4070-15-10", "status": "ready_for_review" }
+  ],
+  "receipts": [
+    { "id": "1", "periodId": "3", "propertyId": "5", "date": "2026-11-05", "quantity": 6, "unitPrice": 55, "amount": 330, "description": "Unit turnover - paint and patch", "glTitle": "Labor", "glCode": "4040-100-40", "billingMode": "hourly", "unitLabel": "Hours", "taxType": 1, "vendor": null, "filename": "", "hasPdf": false, "fileSize": null, "status": "approved", "uploadedAt": "2026-11-06T14:00:00Z" },
+    { "id": "2", "periodId": "3", "propertyId": "5", "date": "2026-11-06", "quantity": 1, "unitPrice": 184.2, "amount": 184.2, "description": "Drywall and paint supplies", "glTitle": "Materials", "glCode": "4041-100-40", "billingMode": "flat", "unitLabel": null, "taxType": 1, "vendor": "Slate Rock & Gravel Co.", "filename": "slate-rock-receipt-0412.pdf", "hasPdf": true, "fileSize": 2100, "status": "approved", "uploadedAt": "2026-11-06T14:05:00Z" },
+    { "id": "3", "periodId": "3", "propertyId": "6", "date": "2026-11-09", "quantity": 1, "unitPrice": 129, "amount": 129, "description": "Overnight stay for the inspection crew", "glTitle": "Lodging", "glCode": "4042-100-40", "billingMode": "flat", "unitLabel": null, "taxType": 1, "vendor": "Jellystone Inn", "filename": "jellystone-inn-folio.pdf", "hasPdf": true, "fileSize": 2100, "status": "approved", "uploadedAt": "2026-11-10T08:30:00Z" },
+    { "id": "4", "periodId": "3", "propertyId": "6", "date": "2026-11-12", "quantity": 1, "unitPrice": 500, "amount": 500, "description": "Deposit on the roof repair", "glTitle": "Down Payments", "glCode": "2440-000-40", "billingMode": "hourly", "unitLabel": null, "taxType": 1, "vendor": null, "filename": "", "hasPdf": false, "fileSize": null, "status": "approved", "uploadedAt": "2026-11-12T16:00:00Z" },
+    { "id": "5", "periodId": "4", "propertyId": "5", "date": "2026-11-18", "quantity": 3, "unitPrice": 55, "amount": 165, "description": "Replaced the laundry room door", "glTitle": "Labor", "glCode": "4040-100-40", "billingMode": "hourly", "unitLabel": "Hours", "taxType": 1, "vendor": null, "filename": "", "hasPdf": false, "fileSize": null, "status": "ready_for_review", "uploadedAt": "2026-11-19T10:00:00Z" },
+    { "id": "6", "periodId": "4", "propertyId": "5", "date": "2026-11-18", "quantity": 1, "unitPrice": 76.49, "amount": 76.49, "description": "Door hardware", "glTitle": "Materials", "glCode": "4041-100-40", "billingMode": "flat", "unitLabel": null, "taxType": 1, "vendor": "Bedrock Hardware", "filename": "bedrock-hardware-7781.pdf", "hasPdf": true, "fileSize": 2100, "status": "ready_for_review", "uploadedAt": "2026-11-19T10:05:00Z" },
+    { "id": "7", "periodId": "4", "propertyId": "7", "date": "2026-11-20", "quantity": 2, "unitPrice": 55, "amount": 110, "description": "Smoke detector check, all units", "glTitle": "Labor", "glCode": "4040-100-40", "billingMode": "hourly", "unitLabel": "Hours", "taxType": 1, "vendor": null, "filename": "", "hasPdf": false, "fileSize": null, "status": "draft", "uploadedAt": "2026-11-21T09:00:00Z" },
+    { "id": "8", "periodId": "4", "propertyId": "6", "date": "2026-11-24", "quantity": 1, "unitPrice": 98, "amount": 98, "description": "Hotel night for the plumber", "glTitle": "Lodging", "glCode": "4042-100-40", "billingMode": "flat", "unitLabel": null, "taxType": 1, "vendor": "Jellystone Inn", "filename": "jellystone-inn-folio-2.pdf", "hasPdf": true, "fileSize": 2100, "status": "draft", "uploadedAt": "2026-11-25T09:00:00Z" }
+  ],
+  "glCodes": [
+    { "id": "1", "service": "consulting", "title": "Income", "code": "4070-15-10", "sortOrder": 0, "billingMode": "flat", "defaultUnitPrice": null, "unitLabel": null, "active": true },
+    { "id": "2", "service": "consulting", "title": "Training", "code": "4070-150-10", "sortOrder": 1, "billingMode": "flat", "defaultUnitPrice": null, "unitLabel": null, "active": true },
+    { "id": "3", "service": "consulting", "title": "Travel", "code": "6272-150-10", "sortOrder": 2, "billingMode": "flat", "defaultUnitPrice": null, "unitLabel": null, "active": true },
+    { "id": "4", "service": "consulting", "title": "Lodging", "code": "6273-150-10", "sortOrder": 3, "billingMode": "flat", "defaultUnitPrice": null, "unitLabel": null, "active": true },
+    { "id": "5", "service": "consulting", "title": "Meals", "code": "6274-150-10", "sortOrder": 4, "billingMode": "flat", "defaultUnitPrice": null, "unitLabel": null, "active": true },
+    { "id": "7", "service": "property", "title": "Labor", "code": "4040-100-40", "sortOrder": 0, "billingMode": "hourly", "defaultUnitPrice": 55, "unitLabel": "Hours", "active": true },
+    { "id": "8", "service": "property", "title": "Lodging", "code": "4042-100-40", "sortOrder": 1, "billingMode": "flat", "defaultUnitPrice": null, "unitLabel": null, "active": true },
+    { "id": "9", "service": "property", "title": "Materials", "code": "4041-100-40", "sortOrder": 2, "billingMode": "flat", "defaultUnitPrice": null, "unitLabel": null, "active": true },
+    { "id": "10", "service": "property", "title": "Down Payments", "code": "2440-000-40", "sortOrder": 3, "billingMode": "hourly", "defaultUnitPrice": null, "unitLabel": null, "active": true }
+  ],
+  "glossary": [
+    { "id": "1", "service": "consulting", "term": "Period", "definition": "A billing window that opens on demand, goes through review, then exports. Consulting bills a full calendar month.", "sortOrder": 0 },
+    { "id": "2", "service": "consulting", "term": "Primary contact", "definition": "The client contact used for the invoice Bill-To and the Stripe Customer_Email. Every client needs at least one contact.", "sortOrder": 1 },
+    { "id": "3", "service": "property", "term": "Type", "definition": "A property line's GL account (Labor / Lodging / Materials / Down Payments), chosen on the Receipts & Merge page. Qty x price types (Labor, Down Payments) take a typed quantity and unit price; flat types are quantity 1 with the unit price = the typed amount and carry a PDF receipt.", "sortOrder": 0 },
+    { "id": "4", "service": "property", "term": "Billing period", "definition": "Property bills over a custom date range (From - To) chosen when the period is created. The invoice date defaults to the last day and the due date to 15 days later; both can be changed.", "sortOrder": 1 },
+    { "id": "5", "service": "property", "term": "Combined PDF", "definition": "One NHC-style invoice per property: a cover sheet itemizing the period's lines, followed by the selected receipt PDFs merged in order.", "sortOrder": 2 }
+  ],
+  "exports": [],
+  "audit": [],
+  "idempotency": {}
+}

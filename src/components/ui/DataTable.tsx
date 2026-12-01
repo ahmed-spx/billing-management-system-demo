@@ -4,7 +4,7 @@ import { cn } from './cn'
 export interface Column<T> {
   key: string
   header: ReactNode
-  /** Right-align + mono for numeric columns. */
+  /** Right-align + mono for numeric columns (spec §4). */
   numeric?: boolean
   align?: 'left' | 'right' | 'center'
   className?: string
@@ -23,7 +23,7 @@ interface DataTableProps<T> {
 
 /**
  * Uppercase muted column headers on `surface-2`; mono numeric cells; row hover
- * reveals the action buttons. Pass no `rowActions` for a locked /
+ * reveals the action buttons (spec §6). Pass no `rowActions` for a locked /
  * read-only period.
  */
 export function DataTable<T>({

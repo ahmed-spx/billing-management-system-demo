@@ -1,18 +1,46 @@
 # NHC Billing — demo
 
-A self-contained, mock-data demo of the NHC Billing web app, published to GitHub
-Pages so anyone with the link can explore the UI.
+A self-contained demo of the NHC Billing web app, published to GitHub Pages so anyone
+with the link can try it.
 
 **Live:** https://ahmed-spx.github.io/billing-management-system-demo/
 
 ## What this is
 
-- A React + Vite single-page app that runs entirely on **fictional in-memory
-  data** (a cartoon cast of example clients) — no sign-in, nothing to install.
-- Edits (creating clients, filing receipts, approving periods, etc.) work for
-  the session and reset on page reload.
-- A **"View as"** switcher lets you explore the app from each role's point of
-  view (consulting entry/review, property entry/review, admin).
+- The same screens as the real app (consulting entry and review, property receipts and
+  review, clients, references), running **entirely in the browser** — no backend, no
+  sign-in, nothing to install.
+- All data is **fictional** (a cartoon cast, `.example` emails, 555-01xx phone numbers).
+- Your changes are **saved in your browser** (localStorage), so they survive a reload.
+  **Reset demo data** (top right) puts everything back to the starting data.
+- A **"View as"** switcher lets you try each role: consulting entry/review, property
+  entry/review, and admin (admins can lock a period).
+
+What works, just like the real app:
+
+- Consulting: monthly periods, rate prefilled per property with flagged overrides, one-shot
+  submit, review/approve/edit/delete, validation, and the **Sage and Stripe CSV exports**.
+- Property: custom From–To periods (create/edit/delete), Labor / Lodging / Materials /
+  Down Payments lines, **PDF receipt upload**, review, exports, and the **invoice PDF**
+  (cover sheet + the ticked receipts merged in).
+- Admin period lock (export still works while locked).
+
+Demo-only differences: receipts are limited to **2 MB** each (browser storage is small),
+the starting receipts show a generated sample PDF, and the letterhead/consultant name are
+made up.
+
+## How the "backend" works
+
+There is no server. The files in `src/api/` stand in for it:
+
+| File | What it does |
+|---|---|
+| `seed-data.json` | The starting data (clients, properties, periods, lines, GL codes, glossary). |
+| `storage.ts` | Loads/saves the whole database as one JSON object in `localStorage`; stores each uploaded PDF under its own key. |
+| `fakeServer.ts` | One function per API endpoint — role checks, the lock, validation, rates, and every billing rule from the real backend. |
+| `csvExport.ts` | Builds the Sage and Stripe CSV files (same columns and formats as the real app). |
+| `invoicePdf.ts` | Draws the invoice PDF and merges receipts, using `pdf-lib`. |
+| `queries.ts` | The React Query hooks the screens use (same names as the real app). |
 
 ## Tech stack
 
@@ -21,27 +49,9 @@ Pages so anyone with the link can explore the UI.
 | **React 19** + **TypeScript** | Component UI with static types. |
 | **Vite 8** | Dev server + optimized production build. |
 | **Tailwind CSS v4** | Styling via utility classes; tokens live in `src/theme.css`. |
-| **TanStack Query** | Loading/caching/refetch for the demo's data hooks. |
+| **TanStack Query** | Loading/caching/refetch for the data hooks. |
 | **React Router** | URL → screen mapping with per-route role guards. |
-
-## Project structure
-
-```
-src/
-├─ api/           Data hooks (TanStack Query) + the in-memory demo data
-├─ auth/          Role model + the "View as" switcher state
-├─ components/
-│  ├─ layout/     App frame — top bar, role band, sidebar, page header
-│  ├─ ui/         Reusable kit — Card, Table, Button, Modal, Badge, Banner, …
-│  ├─ consulting/ Consulting-side forms
-│  ├─ property/   Property-side controls
-│  └─ billing/    Export preview (Sage/Stripe CSV)
-├─ pages/         One file per screen
-├─ lib/           Small formatting/theme helpers
-├─ routes.tsx     URL → screen map, with per-route role guards
-├─ theme.css      Tailwind + design tokens (colors, fonts, light/dark mode)
-└─ App.tsx        Wires data caching and routing together
-```
+| **pdf-lib** | Builds and merges PDFs in the browser. |
 
 ## Run locally
 
